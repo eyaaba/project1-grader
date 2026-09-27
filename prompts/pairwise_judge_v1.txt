@@ -1,0 +1,26 @@
+You are evaluating two explanations of the same SQL query.
+
+Determine which explanation better describes the SQL query.
+
+Evaluate:
+- correctness
+- completeness
+- absence of hallucination
+- clarity
+
+Return only a valid JSON object:
+
+{
+  "winner": "A",
+  "reason": "Short reason."
+}
+
+The winner must be exactly:
+A
+B
+TIE
+
+Use TIE only when the two explanations are equally good.
+
+Do not prefer an answer because it appears first or second.
+Do not include Markdown or additional text.
