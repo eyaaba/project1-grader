@@ -1,5 +1,160 @@
-{"id":"sql_001","split":"dev","sql":"SELECT name FROM employees WHERE salary > 3000;","candidate_answer":"Returns the names of employees whose salary is greater than 3000.","annotator_1_label":"GOOD","annotator_2_label":"GOOD","final_label":"GOOD"}
-{"id":"sql_002","split":"dev","sql":"SELECT name FROM employees WHERE salary > 3000 ORDER BY salary DESC;","candidate_answer":"Returns employees earning more than 3000.","annotator_1_label":"PARTIAL","annotator_2_label":"PARTIAL","final_label":"PARTIAL"}
-{"id":"sql_003","split":"dev","sql":"SELECT COUNT(*) FROM orders;","candidate_answer":"Displays all orders stored in the database.","annotator_1_label":"BAD","annotator_2_label":"BAD","final_label":"BAD"}
-{"id":"sql_004","split":"dev","sql":"SELECT name, price FROM products ORDER BY price ASC;","candidate_answer":"Returns product names and prices sorted from lowest to highest price.","annotator_1_label":"GOOD","annotator_2_label":"GOOD","final_label":"GOOD"}
-{"id":"sql_005","split":"dev","sql":"SELECT AVG(salary) FROM employees;","candidate_answer":"Calculates the total salary of all employees.","annotator_1_label":"BAD","annotator_2_label":"BAD","final_label":"BAD"}
+{"id": "sql_001", "sql": "SELECT id, total FROM orders ORDER BY total DESC;", "category": "order_by", "difficulty": "easy", "split": "dev"}
+{"id": "sql_002", "sql": "SELECT SUM(total) FROM orders WHERE status = 'completed';", "category": "aggregate", "difficulty": "medium", "split": "dev"}
+{"id": "sql_003", "sql": "SELECT status, SUM(total) FROM orders GROUP BY status;", "category": "group_by", "difficulty": "medium", "split": "dev"}
+{"id": "sql_004", "sql": "SELECT customer_id, total FROM orders WHERE total < 50;", "category": "where", "difficulty": "medium", "split": "dev"}
+{"id": "sql_005", "sql": "SELECT name FROM employees WHERE age > (SELECT AVG(age) FROM employees);", "category": "subquery", "difficulty": "hard", "split": "dev"}
+{"id": "sql_006", "sql": "SELECT AVG(total) FROM orders;", "category": "aggregate", "difficulty": "medium", "split": "dev"}
+{"id": "sql_007", "sql": "SELECT students.id, departments.name FROM students LEFT JOIN departments ON students.department = departments.id;", "category": "join", "difficulty": "medium", "split": "dev"}
+{"id": "sql_008", "sql": "SELECT id, total FROM orders;", "category": "select", "difficulty": "easy", "split": "dev"}
+{"id": "sql_009", "sql": "SELECT suppliers.name, products.stock FROM products JOIN suppliers ON products.supplier_id = suppliers.id;", "category": "join", "difficulty": "medium", "split": "dev"}
+{"id": "sql_010", "sql": "SELECT name, grade FROM students ORDER BY grade DESC;", "category": "order_by", "difficulty": "easy", "split": "dev"}
+{"id": "sql_011", "sql": "SELECT name, stock FROM products WHERE stock = 0;", "category": "where", "difficulty": "easy", "split": "dev"}
+{"id": "sql_012", "sql": "SELECT name FROM employees WHERE salary > (SELECT AVG(salary) FROM employees);", "category": "subquery", "difficulty": "hard", "split": "dev"}
+{"id": "sql_013", "sql": "SELECT name, salary FROM employees WHERE age < 30 ORDER BY salary DESC LIMIT 10;", "category": "combined", "difficulty": "hard", "split": "dev"}
+{"id": "sql_014", "sql": "SELECT name, department FROM students;", "category": "select", "difficulty": "easy", "split": "dev"}
+{"id": "sql_015", "sql": "SELECT department_id, AVG(salary) FROM employees GROUP BY department_id;", "category": "group_by", "difficulty": "medium", "split": "dev"}
+{"id": "sql_016", "sql": "SELECT employees.name, departments.name FROM employees JOIN departments ON employees.department_id = departments.id;", "category": "join", "difficulty": "medium", "split": "dev"}
+{"id": "sql_017", "sql": "SELECT name FROM employees;", "category": "select", "difficulty": "easy", "split": "dev"}
+{"id": "sql_018", "sql": "SELECT id, name, age FROM students;", "category": "select", "difficulty": "easy", "split": "dev"}
+{"id": "sql_019", "sql": "SELECT name, age FROM employees ORDER BY age ASC;", "category": "order_by", "difficulty": "easy", "split": "dev"}
+{"id": "sql_020", "sql": "SELECT employees.id, departments.name FROM employees JOIN departments ON employees.department_id = departments.id;", "category": "join", "difficulty": "medium", "split": "dev"}
+{"id": "sql_021", "sql": "SELECT id, status FROM orders WHERE status = 'pending';", "category": "where", "difficulty": "medium", "split": "dev"}
+{"id": "sql_022", "sql": "SELECT MAX(salary) FROM employees;", "category": "aggregate", "difficulty": "medium", "split": "dev"}
+{"id": "sql_023", "sql": "SELECT students.name, students.grade, departments.name FROM students JOIN departments ON students.department = departments.id;", "category": "join", "difficulty": "medium", "split": "dev"}
+{"id": "sql_024", "sql": "SELECT COUNT(*) FROM students WHERE grade >= 10;", "category": "aggregate", "difficulty": "medium", "split": "dev"}
+{"id": "sql_025", "sql": "SELECT id, name, age FROM employees;", "category": "select", "difficulty": "easy", "split": "dev"}
+{"id": "sql_026", "sql": "SELECT name, grade, department FROM students;", "category": "select", "difficulty": "easy", "split": "dev"}
+{"id": "sql_027", "sql": "SELECT COUNT(*) FROM products;", "category": "aggregate", "difficulty": "medium", "split": "dev"}
+{"id": "sql_028", "sql": "SELECT departments.name, employees.salary FROM employees JOIN departments ON employees.department_id = departments.id WHERE employees.salary > 3000;", "category": "join", "difficulty": "medium", "split": "dev"}
+{"id": "sql_029", "sql": "SELECT name, age FROM students ORDER BY age ASC;", "category": "order_by", "difficulty": "easy", "split": "dev"}
+{"id": "sql_030", "sql": "SELECT id, total FROM orders WHERE status = 'completed' ORDER BY total DESC LIMIT 5;", "category": "combined", "difficulty": "hard", "split": "dev"}
+{"id": "sql_031", "sql": "SELECT name, stock FROM products WHERE stock > 5 ORDER BY stock DESC LIMIT 10;", "category": "combined", "difficulty": "hard", "split": "dev"}
+{"id": "sql_032", "sql": "SELECT name FROM employees WHERE salary = (SELECT MIN(salary) FROM employees);", "category": "subquery", "difficulty": "hard", "split": "dev"}
+{"id": "sql_033", "sql": "SELECT department_id, AVG(salary) FROM employees GROUP BY department_id HAVING AVG(salary) > 3000;", "category": "having", "difficulty": "medium", "split": "dev"}
+{"id": "sql_034", "sql": "SELECT department_id, salary FROM employees;", "category": "select", "difficulty": "easy", "split": "dev"}
+{"id": "sql_035", "sql": "SELECT category, MAX(price) FROM products GROUP BY category;", "category": "group_by", "difficulty": "medium", "split": "dev"}
+{"id": "sql_036", "sql": "SELECT id, name FROM employees ORDER BY name ASC;", "category": "order_by", "difficulty": "easy", "split": "dev"}
+{"id": "sql_037", "sql": "SELECT name, category FROM products WHERE category = 'Electronics';", "category": "where", "difficulty": "easy", "split": "dev"}
+{"id": "sql_038", "sql": "SELECT COUNT(*) FROM employees WHERE age > 30;", "category": "aggregate", "difficulty": "medium", "split": "dev"}
+{"id": "sql_039", "sql": "SELECT customer_id, total, status FROM orders;", "category": "select", "difficulty": "easy", "split": "dev"}
+{"id": "sql_040", "sql": "SELECT customers.name, orders.total FROM orders JOIN customers ON orders.customer_id = customers.id WHERE orders.total > 500;", "category": "join", "difficulty": "medium", "split": "dev"}
+{"id": "sql_041", "sql": "SELECT name, age FROM employees ORDER BY age DESC;", "category": "order_by", "difficulty": "easy", "split": "test"}
+{"id": "sql_042", "sql": "SELECT name FROM students WHERE grade >= 10;", "category": "where", "difficulty": "medium", "split": "test"}
+{"id": "sql_043", "sql": "SELECT id, order_date FROM orders ORDER BY order_date DESC;", "category": "order_by", "difficulty": "easy", "split": "test"}
+{"id": "sql_044", "sql": "SELECT department_id, MAX(salary) FROM employees GROUP BY department_id;", "category": "group_by", "difficulty": "medium", "split": "test"}
+{"id": "sql_045", "sql": "SELECT name FROM students WHERE department = 'Engineering';", "category": "where", "difficulty": "medium", "split": "test"}
+{"id": "sql_046", "sql": "SELECT name, grade FROM students ORDER BY grade ASC;", "category": "order_by", "difficulty": "easy", "split": "test"}
+{"id": "sql_047", "sql": "SELECT MAX(grade) FROM students;", "category": "aggregate", "difficulty": "medium", "split": "test"}
+{"id": "sql_048", "sql": "SELECT products.name, suppliers.name FROM products JOIN suppliers ON products.supplier_id = suppliers.id WHERE products.stock > 0;", "category": "join", "difficulty": "medium", "split": "test"}
+{"id": "sql_049", "sql": "SELECT id, status FROM orders ORDER BY status ASC;", "category": "order_by", "difficulty": "easy", "split": "test"}
+{"id": "sql_050", "sql": "SELECT name, grade FROM students;", "category": "select", "difficulty": "easy", "split": "test"}
+{"id": "sql_051", "sql": "SELECT COUNT(*) FROM orders;", "category": "aggregate", "difficulty": "medium", "split": "test"}
+{"id": "sql_052", "sql": "SELECT name, department FROM students ORDER BY department ASC;", "category": "order_by", "difficulty": "easy", "split": "test"}
+{"id": "sql_053", "sql": "SELECT students.name, departments.name FROM students JOIN departments ON students.department = departments.id;", "category": "join", "difficulty": "medium", "split": "test"}
+{"id": "sql_054", "sql": "SELECT name, department_id FROM employees WHERE department_id = 2;", "category": "where", "difficulty": "easy", "split": "test"}
+{"id": "sql_055", "sql": "SELECT MAX(price) FROM products;", "category": "aggregate", "difficulty": "medium", "split": "test"}
+{"id": "sql_056", "sql": "SELECT status, AVG(total) FROM orders GROUP BY status;", "category": "group_by", "difficulty": "medium", "split": "test"}
+{"id": "sql_057", "sql": "SELECT id, order_date, total FROM orders;", "category": "select", "difficulty": "easy", "split": "test"}
+{"id": "sql_058", "sql": "SELECT department, AVG(grade) FROM students GROUP BY department HAVING AVG(grade) >= 12;", "category": "having", "difficulty": "medium", "split": "test"}
+{"id": "sql_059", "sql": "SELECT name FROM products WHERE price > (SELECT AVG(price) FROM products);", "category": "subquery", "difficulty": "hard", "split": "test"}
+{"id": "sql_060", "sql": "SELECT name FROM employees WHERE salary = (SELECT MAX(salary) FROM employees);", "category": "subquery", "difficulty": "hard", "split": "test"}
+{"id": "sql_061", "sql": "SELECT id FROM orders WHERE total > 500;", "category": "where", "difficulty": "medium", "split": "test"}
+{"id": "sql_062", "sql": "SELECT id, total FROM orders ORDER BY total ASC;", "category": "order_by", "difficulty": "easy", "split": "test"}
+{"id": "sql_063", "sql": "SELECT AVG(grade) FROM students;", "category": "aggregate", "difficulty": "medium", "split": "test"}
+{"id": "sql_064", "sql": "SELECT name, salary FROM employees WHERE salary < 2500;", "category": "where", "difficulty": "easy", "split": "test"}
+{"id": "sql_065", "sql": "SELECT category, SUM(stock) FROM products GROUP BY category;", "category": "group_by", "difficulty": "medium", "split": "test"}
+{"id": "sql_066", "sql": "SELECT SUM(salary) FROM employees;", "category": "aggregate", "difficulty": "medium", "split": "test"}
+{"id": "sql_067", "sql": "SELECT name, salary FROM employees ORDER BY salary DESC;", "category": "order_by", "difficulty": "easy", "split": "test"}
+{"id": "sql_068", "sql": "SELECT products.name, products.price, suppliers.name FROM products JOIN suppliers ON products.supplier_id = suppliers.id;", "category": "join", "difficulty": "medium", "split": "test"}
+{"id": "sql_069", "sql": "SELECT name, age, salary FROM employees;", "category": "select", "difficulty": "easy", "split": "test"}
+{"id": "sql_070", "sql": "SELECT department_id, COUNT(*) FROM employees GROUP BY department_id;", "category": "group_by", "difficulty": "medium", "split": "test"}
+{"id": "sql_071", "sql": "SELECT name FROM students WHERE grade = (SELECT MAX(grade) FROM students);", "category": "subquery", "difficulty": "hard", "split": "test"}
+{"id": "sql_072", "sql": "SELECT id, order_date FROM orders WHERE status = 'cancelled';", "category": "where", "difficulty": "medium", "split": "test"}
+{"id": "sql_073", "sql": "SELECT name, age FROM students WHERE department = 'Computer Science' ORDER BY age ASC LIMIT 10;", "category": "combined", "difficulty": "hard", "split": "test"}
+{"id": "sql_074", "sql": "SELECT departments.name, students.grade FROM students JOIN departments ON students.department = departments.id WHERE students.grade >= 10;", "category": "join", "difficulty": "medium", "split": "test"}
+{"id": "sql_075", "sql": "SELECT category, AVG(price) FROM products GROUP BY category;", "category": "group_by", "difficulty": "medium", "split": "test"}
+{"id": "sql_076", "sql": "SELECT customer_id, COUNT(*) FROM orders GROUP BY customer_id HAVING COUNT(*) >= 3;", "category": "having", "difficulty": "medium", "split": "test"}
+{"id": "sql_077", "sql": "SELECT name FROM products WHERE price = (SELECT MAX(price) FROM products);", "category": "subquery", "difficulty": "hard", "split": "test"}
+{"id": "sql_078", "sql": "SELECT COUNT(*) FROM orders WHERE status = 'pending';", "category": "aggregate", "difficulty": "medium", "split": "test"}
+{"id": "sql_079", "sql": "SELECT name FROM products WHERE stock > 20;", "category": "where", "difficulty": "easy", "split": "test"}
+{"id": "sql_080", "sql": "SELECT status, COUNT(*) FROM orders GROUP BY status HAVING COUNT(*) > 20;", "category": "having", "difficulty": "medium", "split": "test"}
+{"id": "sql_081", "sql": "SELECT name, salary FROM employees WHERE salary >= 5000;", "category": "where", "difficulty": "easy", "split": "test"}
+{"id": "sql_082", "sql": "SELECT employees.name, departments.name, employees.salary FROM employees JOIN departments ON employees.department_id = departments.id;", "category": "join", "difficulty": "medium", "split": "test"}
+{"id": "sql_083", "sql": "SELECT name, category, stock FROM products;", "category": "select", "difficulty": "easy", "split": "test"}
+{"id": "sql_084", "sql": "SELECT AVG(price) FROM products WHERE stock > 0;", "category": "aggregate", "difficulty": "medium", "split": "test"}
+{"id": "sql_085", "sql": "SELECT name FROM products WHERE category = 'Books';", "category": "where", "difficulty": "easy", "split": "test"}
+{"id": "sql_086", "sql": "SELECT customers.name, orders.status FROM orders JOIN customers ON orders.customer_id = customers.id;", "category": "join", "difficulty": "medium", "split": "test"}
+{"id": "sql_087", "sql": "SELECT employees.name, departments.name FROM employees LEFT JOIN departments ON employees.department_id = departments.id;", "category": "join", "difficulty": "medium", "split": "test"}
+{"id": "sql_088", "sql": "SELECT name, department FROM students WHERE department = 'Computer Science';", "category": "where", "difficulty": "medium", "split": "test"}
+{"id": "sql_089", "sql": "SELECT name FROM employees WHERE salary > 3000;", "category": "where", "difficulty": "easy", "split": "test"}
+{"id": "sql_090", "sql": "SELECT department, MAX(grade) FROM students GROUP BY department;", "category": "group_by", "difficulty": "medium", "split": "test"}
+{"id": "sql_091", "sql": "SELECT COUNT(*) FROM products WHERE stock = 0;", "category": "aggregate", "difficulty": "medium", "split": "test"}
+{"id": "sql_092", "sql": "SELECT customer_id, SUM(total) FROM orders GROUP BY customer_id HAVING SUM(total) > 1000;", "category": "having", "difficulty": "medium", "split": "test"}
+{"id": "sql_093", "sql": "SELECT name, price FROM products WHERE category = 'Electronics' ORDER BY price DESC LIMIT 5;", "category": "combined", "difficulty": "hard", "split": "test"}
+{"id": "sql_094", "sql": "SELECT category, AVG(price) FROM products GROUP BY category HAVING AVG(price) > 100;", "category": "having", "difficulty": "medium", "split": "test"}
+{"id": "sql_095", "sql": "SELECT orders.id, customers.name FROM orders JOIN customers ON orders.customer_id = customers.id;", "category": "join", "difficulty": "medium", "split": "test"}
+{"id": "sql_096", "sql": "SELECT category, COUNT(*) FROM products GROUP BY category;", "category": "group_by", "difficulty": "medium", "split": "test"}
+{"id": "sql_097", "sql": "SELECT category, COUNT(*) FROM products GROUP BY category HAVING COUNT(*) > 10;", "category": "having", "difficulty": "medium", "split": "test"}
+{"id": "sql_098", "sql": "SELECT department_id, COUNT(*) FROM employees GROUP BY department_id HAVING COUNT(*) > 5;", "category": "having", "difficulty": "medium", "split": "test"}
+{"id": "sql_099", "sql": "SELECT department_id, MIN(salary) FROM employees GROUP BY department_id;", "category": "group_by", "difficulty": "medium", "split": "test"}
+{"id": "sql_100", "sql": "SELECT name, price FROM products WHERE price <= 50;", "category": "where", "difficulty": "easy", "split": "test"}
+{"id": "sql_101", "sql": "SELECT SUM(total) FROM orders;", "category": "aggregate", "difficulty": "medium", "split": "test"}
+{"id": "sql_102", "sql": "SELECT department, COUNT(*) FROM students GROUP BY department HAVING COUNT(*) > 10;", "category": "having", "difficulty": "medium", "split": "test"}
+{"id": "sql_103", "sql": "SELECT id FROM orders WHERE total > (SELECT AVG(total) FROM orders);", "category": "subquery", "difficulty": "hard", "split": "test"}
+{"id": "sql_104", "sql": "SELECT COUNT(*) FROM students;", "category": "aggregate", "difficulty": "medium", "split": "test"}
+{"id": "sql_105", "sql": "SELECT name FROM employees WHERE salary BETWEEN 2000 AND 4000;", "category": "where", "difficulty": "easy", "split": "test"}
+{"id": "sql_106", "sql": "SELECT MIN(salary) FROM employees;", "category": "aggregate", "difficulty": "medium", "split": "test"}
+{"id": "sql_107", "sql": "SELECT name FROM students WHERE age BETWEEN 18 AND 25;", "category": "where", "difficulty": "medium", "split": "test"}
+{"id": "sql_108", "sql": "SELECT MIN(price) FROM products;", "category": "aggregate", "difficulty": "medium", "split": "test"}
+{"id": "sql_109", "sql": "SELECT SUM(stock) FROM products;", "category": "aggregate", "difficulty": "medium", "split": "test"}
+{"id": "sql_110", "sql": "SELECT customer_id, SUM(total) FROM orders GROUP BY customer_id;", "category": "group_by", "difficulty": "medium", "split": "test"}
+{"id": "sql_111", "sql": "SELECT id, total FROM orders WHERE total >= 1000;", "category": "where", "difficulty": "medium", "split": "test"}
+{"id": "sql_112", "sql": "SELECT id, order_date FROM orders WHERE total > 100 ORDER BY order_date DESC LIMIT 10;", "category": "combined", "difficulty": "hard", "split": "test"}
+{"id": "sql_113", "sql": "SELECT id FROM orders;", "category": "select", "difficulty": "easy", "split": "test"}
+{"id": "sql_114", "sql": "SELECT orders.id, customers.name, orders.total FROM orders JOIN customers ON orders.customer_id = customers.id;", "category": "join", "difficulty": "medium", "split": "test"}
+{"id": "sql_115", "sql": "SELECT name FROM students;", "category": "select", "difficulty": "easy", "split": "test"}
+{"id": "sql_116", "sql": "SELECT name, age FROM students ORDER BY age DESC;", "category": "order_by", "difficulty": "easy", "split": "test"}
+{"id": "sql_117", "sql": "SELECT name, stock FROM products ORDER BY stock DESC;", "category": "order_by", "difficulty": "easy", "split": "test"}
+{"id": "sql_118", "sql": "SELECT MIN(grade) FROM students;", "category": "aggregate", "difficulty": "medium", "split": "test"}
+{"id": "sql_119", "sql": "SELECT name FROM products;", "category": "select", "difficulty": "easy", "split": "test"}
+{"id": "sql_120", "sql": "SELECT status, COUNT(*) FROM orders GROUP BY status;", "category": "group_by", "difficulty": "medium", "split": "test"}
+{"id": "sql_121", "sql": "SELECT name, price FROM products WHERE price BETWEEN 50 AND 200;", "category": "where", "difficulty": "easy", "split": "test"}
+{"id": "sql_122", "sql": "SELECT AVG(price) FROM products;", "category": "aggregate", "difficulty": "medium", "split": "test"}
+{"id": "sql_123", "sql": "SELECT name, grade FROM students WHERE grade >= 15;", "category": "where", "difficulty": "medium", "split": "test"}
+{"id": "sql_124", "sql": "SELECT products.name, suppliers.name FROM products JOIN suppliers ON products.supplier_id = suppliers.id;", "category": "join", "difficulty": "medium", "split": "test"}
+{"id": "sql_125", "sql": "SELECT name, age FROM students WHERE age < 20;", "category": "where", "difficulty": "medium", "split": "test"}
+{"id": "sql_126", "sql": "SELECT customer_id, status FROM orders;", "category": "select", "difficulty": "easy", "split": "test"}
+{"id": "sql_127", "sql": "SELECT name, grade FROM students WHERE grade < 10;", "category": "where", "difficulty": "medium", "split": "test"}
+{"id": "sql_128", "sql": "SELECT name FROM students WHERE grade > (SELECT AVG(grade) FROM students);", "category": "subquery", "difficulty": "hard", "split": "test"}
+{"id": "sql_129", "sql": "SELECT name, price FROM products WHERE stock > 0 ORDER BY price ASC LIMIT 10;", "category": "combined", "difficulty": "hard", "split": "test"}
+{"id": "sql_130", "sql": "SELECT MAX(total) FROM orders;", "category": "aggregate", "difficulty": "medium", "split": "test"}
+{"id": "sql_131", "sql": "SELECT name FROM products WHERE price = (SELECT MIN(price) FROM products);", "category": "subquery", "difficulty": "hard", "split": "test"}
+{"id": "sql_132", "sql": "SELECT id, total FROM orders WHERE status = 'completed';", "category": "where", "difficulty": "medium", "split": "test"}
+{"id": "sql_133", "sql": "SELECT products.name, suppliers.name FROM products LEFT JOIN suppliers ON products.supplier_id = suppliers.id;", "category": "join", "difficulty": "medium", "split": "test"}
+{"id": "sql_134", "sql": "SELECT MIN(total) FROM orders;", "category": "aggregate", "difficulty": "medium", "split": "test"}
+{"id": "sql_135", "sql": "SELECT name, salary FROM employees WHERE salary > 3000 ORDER BY salary DESC LIMIT 5;", "category": "combined", "difficulty": "hard", "split": "test"}
+{"id": "sql_136", "sql": "SELECT id FROM orders WHERE total BETWEEN 100 AND 300;", "category": "where", "difficulty": "medium", "split": "test"}
+{"id": "sql_137", "sql": "SELECT name, salary FROM employees;", "category": "select", "difficulty": "easy", "split": "test"}
+{"id": "sql_138", "sql": "SELECT AVG(salary) FROM employees;", "category": "aggregate", "difficulty": "medium", "split": "test"}
+{"id": "sql_139", "sql": "SELECT category, SUM(stock) FROM products GROUP BY category HAVING SUM(stock) > 50;", "category": "having", "difficulty": "medium", "split": "test"}
+{"id": "sql_140", "sql": "SELECT name, price FROM products ORDER BY price DESC;", "category": "order_by", "difficulty": "easy", "split": "test"}
+{"id": "sql_141", "sql": "SELECT department, COUNT(*) FROM students GROUP BY department;", "category": "group_by", "difficulty": "medium", "split": "test"}
+{"id": "sql_142", "sql": "SELECT name, age FROM employees WHERE salary >= 2500 ORDER BY age ASC LIMIT 3;", "category": "combined", "difficulty": "hard", "split": "test"}
+{"id": "sql_143", "sql": "SELECT name, salary FROM employees ORDER BY salary ASC;", "category": "order_by", "difficulty": "easy", "split": "test"}
+{"id": "sql_144", "sql": "SELECT name, grade FROM students WHERE grade >= 10 ORDER BY grade DESC LIMIT 5;", "category": "combined", "difficulty": "hard", "split": "test"}
+{"id": "sql_145", "sql": "SELECT orders.id, customers.name FROM orders LEFT JOIN customers ON orders.customer_id = customers.id;", "category": "join", "difficulty": "medium", "split": "test"}
+{"id": "sql_146", "sql": "SELECT name, category FROM products ORDER BY category ASC;", "category": "order_by", "difficulty": "easy", "split": "test"}
+{"id": "sql_147", "sql": "SELECT name, price FROM products ORDER BY price ASC;", "category": "order_by", "difficulty": "easy", "split": "test"}
+{"id": "sql_148", "sql": "SELECT id, name FROM employees WHERE age >= 40;", "category": "where", "difficulty": "easy", "split": "test"}
+{"id": "sql_149", "sql": "SELECT id, name, stock FROM products;", "category": "select", "difficulty": "easy", "split": "test"}
+{"id": "sql_150", "sql": "SELECT category, price FROM products;", "category": "select", "difficulty": "easy", "split": "test"}
+{"id": "sql_151", "sql": "SELECT department, AVG(grade) FROM students GROUP BY department;", "category": "group_by", "difficulty": "medium", "split": "test"}
+{"id": "sql_152", "sql": "SELECT name, age FROM employees WHERE age < 30;", "category": "where", "difficulty": "easy", "split": "test"}
+{"id": "sql_153", "sql": "SELECT products.name, products.price, suppliers.name FROM products JOIN suppliers ON products.supplier_id = suppliers.id WHERE products.price > 100;", "category": "join", "difficulty": "medium", "split": "test"}
+{"id": "sql_154", "sql": "SELECT name FROM employees WHERE age != 25;", "category": "where", "difficulty": "easy", "split": "test"}
+{"id": "sql_155", "sql": "SELECT name, stock FROM products WHERE stock <= 5;", "category": "where", "difficulty": "medium", "split": "test"}
+{"id": "sql_156", "sql": "SELECT name, stock FROM products ORDER BY stock ASC;", "category": "order_by", "difficulty": "easy", "split": "test"}
+{"id": "sql_157", "sql": "SELECT id, order_date FROM orders ORDER BY order_date ASC;", "category": "order_by", "difficulty": "easy", "split": "test"}
+{"id": "sql_158", "sql": "SELECT COUNT(*) FROM employees;", "category": "aggregate", "difficulty": "medium", "split": "test"}
+{"id": "sql_159", "sql": "SELECT name, price FROM products;", "category": "select", "difficulty": "easy", "split": "test"}
+{"id": "sql_160", "sql": "SELECT name FROM products WHERE price > 100;", "category": "where", "difficulty": "easy", "split": "test"}
