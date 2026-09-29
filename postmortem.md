@@ -2,84 +2,70 @@
 
 ## Overview
 
-This project developed an evaluation harness for an AI system that explains SQL queries in plain English. The project included dataset construction, prompt versioning, structured output validation, an LLM judge, reliability and bias tests, latency and cost measurements, and human annotation.
+For this project, we developed an evaluation harness for an AI system that explains SQL queries in plain English. We created a dataset, tested two system prompts, implemented an LLM judge, and measured reliability, agreement, latency and cost.
 
 ## What Worked Well
 
 The final evaluation pipeline successfully processed all 120 held-out TEST items without generation or judge failures.
 
-Prompt V1 and Prompt V2 both received 40/40 GOOD ratings from Judge V1 on the DEV set. V1 was retained because it achieved the same observed judge result while requiring fewer tokens and showing lower latency.
+Both system prompts received 40/40 GOOD ratings on DEV. We kept V1 because it achieved the same observed judge result while using fewer tokens and showing lower latency.
 
-The structured JSON schemas also made system and judge outputs easier to validate and analyze automatically.
+Using fixed JSON schemas also made it easier to validate outputs, identify errors and save consistent results.
 
-## Main Problems Encountered
+## Problems Encountered
 
 ### 1. Gemini API Quota
 
-Gemini was initially considered for the system evaluation.
+We initially tried Gemini for the system evaluation. During the full DEV run, only 6 of 40 requests succeeded before free-tier quota restrictions prevented us from completing the experiment.
 
-During the DEV run, only 6 of 40 requests completed before API quota limits prevented completion. The errors included rate-limit restrictions and eventually a free-tier daily request quota.
+We switched to Groq, using `openai/gpt-oss-20b` for the system and `openai/gpt-oss-120b` for the judge. We kept the incomplete Gemini results separate from our official evaluation.
 
-Because the project needed to be completed within the same day, waiting for the daily quota reset was not practical.
+This taught us to check API quotas before starting large experimental runs.
 
-The official experiment was therefore moved to Groq using `openai/gpt-oss-20b` for the SQL explanation system and `openai/gpt-oss-120b` for the judge.
+### 2. Building the Reliability Dataset
 
-The incomplete Gemini run was not mixed with the final Groq results.
+Our first controlled judge reliability dataset produced only 63.3% agreement with the intended labels.
 
-### 2. Reliability Dataset Construction
+After reviewing the examples, we found that some intended PARTIAL explanations were too vague and could reasonably be classified as BAD.
 
-The first version of the controlled judge reliability dataset produced only 63.3% agreement.
+We revised the diagnostic examples so that PARTIAL answers remained related to the SQL query but omitted meaningful information. The corrected diagnostic produced 29/30 agreement (96.7%).
 
-Inspection showed that some explanations intended to represent PARTIAL answers were too vague and could reasonably be classified as BAD.
+We learned that the quality of evaluation examples is just as important as the judge prompt.
 
-The diagnostic dataset was corrected so that PARTIAL examples remained meaningfully related to the SQL query while deliberately omitting important operations.
+### 3. Prompt V2 Did Not Improve Results
 
-After this correction, the judge agreed with 29 of 30 intended labels (96.7%).
+We created V2 to make the model check SQL components more explicitly, including filters, joins, grouping, sorting and subqueries.
 
-This demonstrated that evaluator reliability depends not only on the judge prompt but also on the quality of the evaluation examples.
+However, both V1 and V2 received 40/40 GOOD ratings on DEV. V2 also required more tokens and had higher latency, so we retained V1.
 
-### 3. Prompt V2 Did Not Improve the DEV Score
+This showed us that a longer prompt does not necessarily produce better results.
 
-Prompt V2 explicitly required coverage of tables, filters, joins, grouping, HAVING, sorting, subqueries, and other important SQL operations.
+### 4. Human and Judge Disagreements
 
-However, both V1 and V2 received 40/40 GOOD ratings on the DEV set.
+Two human annotators reviewed all 160 explanations and agreed on 158 items (98.8%). After resolving the two disagreements, the final dataset contained 158 GOOD and 2 PARTIAL labels.
 
-V2 also consumed more tokens and had higher measured latency. Therefore, V1 was retained as the final system prompt.
+The LLM judge also agreed with the resolved human labels on 158/160 items (98.8%). However, it rated both human-PARTIAL explanations as GOOD.
 
-This was a useful result because a longer and more explicit prompt did not automatically produce a measurable improvement.
+One explanation assumed that a price was in dollars. Another described unspecified status values as status codes. These cases showed that the judge can miss small unsupported assumptions.
 
-## Judge Reliability and Bias
+Cohen's kappa was 0.0000 for both comparisons because the labels were extremely imbalanced and one annotator, like the judge, assigned GOOD to every item. We therefore reported raw agreement alongside kappa.
 
-The controlled reliability diagnostic achieved 96.7% agreement with its intended labels.
+## Judge Bias Checks
 
-A 10-pair position-bias diagnostic showed 0 observed inconsistencies after swapping answer order.
+We tested position bias by swapping the order of correct and incorrect explanations in 10 pairs. All 10 decisions remained consistent.
 
-A 10-pair verbosity diagnostic showed 0 grade changes after adding redundant wording to otherwise correct answers.
+We tested verbosity bias by adding unnecessary wording to 10 correct explanations. None of the grades changed.
 
-These are small diagnostic samples. They provide evidence about the tested cases but do not prove that the judge is universally free from position or verbosity bias.
+These results were encouraging, but the samples were small and cannot prove that the judge has no bias.
 
-## Held-Out Evaluation
+## What We Would Improve
 
-The final V1 system successfully generated explanations for all 120 TEST queries.
+With more time, we would add more challenging SQL queries and deliberately flawed explanations, especially PARTIAL and BAD examples.
 
-Judge V1 successfully evaluated all 120 outputs and rated all 120 as GOOD.
-
-This result represents the LLM judge's assessment. Independent human annotation is used separately to estimate human-human and judge-human agreement.
-
-## What I Would Improve
-
-With more time, I would expand the judge stress tests with more subtle errors, especially explanations where only one SQL operation is slightly misrepresented.
-
-I would also include more complex SQL queries involving nested subqueries, multiple joins, aliases, NULL behavior, and more advanced SQL constructs.
-
-The bias experiments could also be expanded beyond 10 pairs to provide stronger evidence.
-
-Finally, API quota availability should be checked before beginning large experimental runs so that provider changes do not need to be made during the experiment.
+We would also increase the number of position and verbosity test cases, improve the judge's sensitivity to unsupported assumptions, and check provider quotas before running experiments.
 
 ## Lessons Learned
 
-The project showed that evaluation infrastructure is as important as the prompted system itself.
+The main lesson was that a high model score is not enough. An evaluation system also needs reliable datasets, clear labelling rules, structured outputs, versioned prompts, human validation and documented failure cases.
 
-A high model score is not sufficient on its own. The evaluation process also needs structured outputs, reproducible measurements, versioned prompts, reliability checks, human comparison, failure analysis, and transparent cost and latency reporting.
-
-It also demonstrated why held-out data should remain separate from prompt development and why evaluator results should be described precisely rather than treated automatically as ground-truth accuracy.
+Our final system completed all 120 TEST items and received 120/120 GOOD ratings from the judge. However, human evaluation revealed two subtle mistakes the judge missed. This reminded us that automated evaluation is useful but should not be treated as perfect ground truth.
