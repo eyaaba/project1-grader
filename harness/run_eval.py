@@ -50,8 +50,7 @@ def main():
     )
 
     run_dataset(
-        split=split,
-        output_file=system_output
+    split=split
     )
 
     if args.judge:

@@ -7,7 +7,7 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parent
 st.set_page_config(page_title="The Grader | Project 1", page_icon="🧪", layout="wide")
 st.title("The Grader")
-st.caption("CS496 AI Engineering · SQL explanation evaluation · Saved results only (no API calls)")
+st.caption(" SQL explanation evaluation")
 
 @st.cache_data
 def load_jsonl(relative_path):
